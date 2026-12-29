@@ -5,6 +5,7 @@ import { Check, Code2, Folder, HardDrive, ShieldCheck, Trash2, X } from 'lucide-
 import TokenActivity from './token-activity';
 import WorkspaceSidebar from './workspace-sidebar';
 import { moduleViews } from './harness/module-views';
+import EarthExplorer from './harness/earth-explorer/App';
 import type { HarnessModule } from '@/lib/harness-modules';
 import type { Category } from '@/lib/category';
 
@@ -132,6 +133,7 @@ export default function Workspace() {
   const ModuleView = selectedModule ? moduleViews[selectedModule.moduleKey] : undefined;
   const moduleCount = modules.length;
   const categoryCount = categories.length;
+  const earthExplorerModule = modules.find(module => module.moduleKey === 'earth-explorer');
 
   return <div className={`workspace-shell ${selectedModule ? 'module-open' : 'home-open'}`}>
     <WorkspaceSidebar
@@ -160,6 +162,21 @@ export default function Workspace() {
               <div className="overview-item"><span className="stat-icon amber"><Code2 size={20}/></span><div><span>카테고리</span><strong>{loading ? '…' : categoryCount}<small>개의 메뉴 분류</small></strong></div><span className="stat-decoration">02</span></div>
             </section>
             {error ? <div className="empty-state"><ShieldCheck size={30}/><h3>시작 화면을 불러오지 못했어요</h3><p role="alert">{error}</p><button className="secondary-button" onClick={() => void load()}>다시 불러오기</button></div> : <TokenActivity/>}
+            <section className="home-globe-section" aria-labelledby="home-globe-title">
+              <div className="home-globe-header">
+                <div>
+                  <p className="home-globe-kicker">EARTH / 3D ATLAS</p>
+                  <h2 id="home-globe-title">지구 탐험</h2>
+                  <p id="home-globe-description">도시를 찾거나 지구본을 돌려 원하는 곳으로 떠나보세요.</p>
+                </div>
+                {earthExplorerModule && <button type="button" className="home-globe-open" onClick={() => setSection(`module:${earthExplorerModule.id}`)}>
+                  전체 화면으로 열기 <span aria-hidden="true">↗</span>
+                </button>}
+              </div>
+              <div className="home-globe-frame">
+                <EarthExplorer/>
+              </div>
+            </section>
             <footer className="page-footer"><span>모아. <span>여러 작업 화면을 한곳에서</span></span><span><HardDrive size={12}/> 로컬 하네스</span></footer>
           </main>
         </>
